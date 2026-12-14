@@ -52,8 +52,7 @@
   const question = byId('question');
   const answer = byId('answer');
   const submit = question.form.querySelector('button');
-  // Offline copy of answers.json → common. HTTP requests use the live file.
-  const offlineAnswers = [
+  const answers = [
     '一定不行',
     '不',
     '兄弟, 我不知道',
@@ -242,21 +241,7 @@
 
     submit.disabled = true;
     answer.textContent = 'Opening the book…';
-    try {
-      const answers = await readAnswers();
-      if (!answers.length) {
-        answer.textContent =
-          'Add at least one usable answer to the common array in answers.json.';
-        return;
-      }
-
-      answer.textContent = drawAnswer(answers);
-    } catch {
-      answer.textContent =
-        'Could not load answers.json. Check the file path and JSON format, then try again.';
-    } finally {
-      submit.disabled = false;
-    }
+    answer.textContent = drawAnswer(answers);
   });
 
   byId('roll').addEventListener('click', () => {
