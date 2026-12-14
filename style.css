@@ -1,0 +1,395 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  background: #101112;
+  color: #f5f5f7;
+  font:
+    17px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Arial,
+    sans-serif;
+  --muted: #c1c6c8;
+  --line: #303435;
+}
+body {
+  width: min(92%, 1400px);
+  margin: auto;
+}
+nav,
+footer,
+.choices,
+.logo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+nav,
+footer {
+  line-height: 1.35;
+  gap: 2em;
+  padding: 25px 0;
+  font-size: 15px;
+}
+nav .logo,
+footer span {
+  margin-right: auto;
+}
+.logo {
+  color: white;
+  font-weight: 700;
+  gap: 0.55em;
+  font-size: 1.04em;
+}
+.logo::before,
+.studio::before {
+  content: '';
+  width: 1.68em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #171818 url('assets/Aero_icon_02.png') center / 195% no-repeat;
+}
+.studio {
+  display: flex;
+  gap: 0.7em;
+  align-items: center;
+}
+.studio::before {
+  width: 2.45em;
+  background: url('assets/SPARK_STUDIO_icon.png') center / 215% no-repeat;
+}
+nav .logo {
+  font-size: 23px;
+}
+a {
+  color: var(--muted);
+  text-decoration: none;
+}
+a:hover,
+article a {
+  color: #89f4e6;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.join {
+  border: 1px solid #454b4b;
+  padding: 0.55em 1.15em;
+  border-radius: 99px;
+}
+header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(68px, 8vw, 136px) 0;
+}
+.banner {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 26%;
+  top: 0;
+  object-fit: cover;
+  z-index: -1;
+  mask-image:
+    linear-gradient(
+      90deg,
+      transparent 8%,
+      black 39%,
+      black 62%,
+      transparent 74%
+    ),
+    linear-gradient(transparent, black 20%, black 80%, transparent);
+  mask-composite: intersect;
+}
+small,
+.note,
+footer {
+  color: #a1aaab;
+  font-size: 14px;
+}
+header small {
+  display: block;
+  line-height: 1.4;
+  color: #92e9dd;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+  font-size: 12px;
+}
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: -0.045em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+header h1 {
+  font-size: clamp(44px, 7vw, 106px);
+  line-height: 1.09;
+  letter-spacing: -0.05em;
+  margin: 20px 0 24px;
+}
+header p {
+  width: min(48%, 46ch);
+  margin: 0 0 32px;
+  text-wrap: pretty;
+}
+p,
+li {
+  color: var(--muted);
+}
+header p,
+#commands > p {
+  font-size: clamp(17px, 1.45vw, 22px);
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+}
+.primary,
+button {
+  display: inline-block;
+  background: #84f4e6;
+  border: none;
+  border-radius: 99px;
+  color: #081815;
+  font: inherit;
+  line-height: 1.35;
+  font-weight: 600;
+  padding: 0.65em 1.3em;
+  cursor: pointer;
+}
+.primary:hover,
+button:hover {
+  background: #b3fff4;
+  color: #081815;
+  text-decoration: none;
+}
+section,
+footer {
+  border-top: 1px solid var(--line);
+}
+section {
+  padding: clamp(52px, 6vw, 96px) 0;
+}
+section h2 {
+  font-size: clamp(37px, 4.85vw, 76px);
+}
+.columns {
+  margin-top: clamp(32px, 3.5vw, 56px);
+  display: grid;
+  grid-template-columns: 38% 57%;
+  gap: 5%;
+  font-size: clamp(17px, 1.35vw, 22px);
+}
+.choices button {
+  background: transparent;
+  color: #c5cbcc;
+  padding: 0.55em 1.15em;
+  font-size: 0.96em;
+}
+.choices button:hover {
+  background: #202324;
+}
+.choices [aria-pressed='true'] {
+  background: #153a36;
+  color: #93f9ee;
+}
+#description {
+  margin: 1.25em 0;
+  line-height: 1.56;
+  max-width: 40ch;
+  text-wrap: pretty;
+}
+.preview {
+  border-radius: 1.35em;
+  background: #191c1d;
+  border: 1px solid #323737;
+  color: var(--muted);
+  padding: 1.9em;
+  min-height: 20em;
+  overflow-wrap: anywhere;
+}
+.preview > div:first-child {
+  font-size: 0.9em;
+}
+#request {
+  border-bottom: 1px solid var(--line);
+  padding: 0 0 2.3em 2.4em;
+  margin: 1em 0 1.5em;
+}
+#reply {
+  white-space: pre-line;
+  line-height: 1.7;
+  margin: 0.75em 0 0 2.4em;
+}
+.note {
+  margin: 24px 0 0;
+  text-align: right;
+}
+details {
+  border-bottom: 1px solid var(--line);
+  padding: 1.4em 0;
+}
+summary {
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  cursor: pointer;
+  font-size: 1.22em;
+  font-weight: 600;
+}
+code {
+  display: inline-block;
+  font: 0.8em monospace;
+  color: #91eade;
+  margin-left: 0.7em;
+}
+form,
+.graph {
+  max-width: 580px;
+  margin-top: 24px;
+}
+input {
+  display: block;
+  width: 100%;
+  margin: 0.6em 0 1em;
+  padding: 0.7em;
+  border: 1px solid #454b4b;
+  border-radius: 10px;
+  background: #202324;
+  font: inherit;
+}
+output {
+  display: block;
+  color: #84f4e6;
+  font-size: 1.3em;
+  margin-top: 0.7em;
+}
+output:empty {
+  display: none;
+}
+.graph label {
+  display: grid;
+  grid-template-columns: 7em minmax(0, 1fr) 2em;
+  align-items: center;
+  gap: 1em;
+}
+progress {
+  min-width: 0;
+  width: 100%;
+  accent-color: #75dfcf;
+}
+article {
+  display: none;
+  max-width: 68ch;
+  line-height: 1.7;
+  margin: 3em auto 6em;
+}
+article:target {
+  display: block;
+}
+main:has(article:target) #home {
+  display: none;
+}
+article h1 {
+  font-size: clamp(38px, 5vw, 62px);
+  margin-bottom: 0.35em;
+}
+article p,
+article li {
+  margin: 0.9em 0;
+  text-wrap: pretty;
+}
+article h2 {
+  margin-top: 1.7em;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+article ul {
+  padding-left: 1.25em;
+}
+li b {
+  color: white;
+}
+@media (max-width: 900px) {
+  .columns {
+    display: block;
+    margin-top: 30px;
+  }
+  .preview {
+    padding: 1.3em;
+    min-height: 18em;
+  }
+  #request {
+    padding: 0 0 1.4em;
+  }
+  #reply {
+    margin-left: 0;
+  }
+  .note {
+    text-align: left;
+  }
+  nav,
+  footer {
+    gap: 12px;
+    font-size: 14px;
+  }
+  footer span {
+    width: 100%;
+  }
+}
+@media (max-width: 650px) {
+  nav .logo {
+    font-size: 18px;
+  }
+  nav a:nth-child(2) {
+    display: none;
+  }
+  header {
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 48px;
+  }
+  .banner {
+    position: static;
+    width: 100%;
+    height: clamp(210px, 55vw, 320px);
+    mask-image: radial-gradient(ellipse, black 35%, transparent 73%);
+  }
+  header h1 {
+    font-size: 13vw;
+    line-height: 1.12;
+    margin: 16px 0 20px;
+  }
+  section h2 {
+    font-size: clamp(30px, 9vw, 46px);
+    line-height: 1.16;
+  }
+  #reply {
+    line-height: 1.6;
+  }
+  article {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  header p {
+    width: 100%;
+  }
+  .choices button {
+    padding: 0.6em 0.75em;
+  }
+  code {
+    display: block;
+    margin: 0.5em 0 0 1.3em;
+  }
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+#answer,
+#score {
+  line-height: 1.4;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}

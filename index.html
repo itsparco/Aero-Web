@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101112" />
+    <link rel="icon" href="assets/Aero_icon_02.png" />
+    <title>Aero - Made simpler with Aero</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <a class="logo" href="#home">Aero</a>
+      <a href="#demo">Features</a>
+      <a href="#commands">Commands</a>
+      <a class="join" href="https://discord.gg/neNqRJp76c">Join Discord</a>
+    </nav>
+    <main>
+      <div id="home">
+        <header>
+          <img
+            class="banner"
+            src="assets/Aero_banner_02.png"
+            alt=""
+            width="1983"
+            height="793"
+          />
+          <div>
+            <small>SPARK STUDIO &nbsp; / &nbsp; DISCORD BOT</small>
+            <h1>
+              Made simpler<br />
+              with Aero.
+            </h1>
+            <p>
+              Catch up on missed messages, chat across languages and plan your
+              next game night with Aero.
+            </p>
+            <a class="primary" href="#demo">See Aero in action</a>
+          </div>
+        </header>
+        <section id="demo">
+          <h2>See Aero in action.</h2>
+          <div class="columns">
+            <div>
+              <div class="choices" role="group" aria-label="AI examples">
+                <button
+                  type="button"
+                  aria-controls="preview"
+                  aria-pressed="true"
+                >
+                  Summary
+                </button>
+                <button
+                  type="button"
+                  aria-controls="preview"
+                  aria-pressed="false"
+                >
+                  Translate
+                </button>
+                <button
+                  type="button"
+                  aria-controls="preview"
+                  aria-pressed="false"
+                >
+                  Ask
+                </button>
+              </div>
+              <p id="description">
+                Turn a long conversation into a short recap of decisions and
+                next steps.
+              </p>
+            </div>
+            <div
+              id="preview"
+              class="preview"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <div>DEMO Example</div>
+              <p id="request">/summary</p>
+              <strong class="logo">Aero</strong>
+              <div id="reply">
+                • Game night moves to Saturday at 8 pm. • @WhiteCow will open
+                the voice channel. • Voting on the game closes Friday.
+              </div>
+            </div>
+          </div>
+          <p class="note">
+            For demo only. AI features are for users aged 18 and over.
+          </p>
+        </section>
+        <section id="commands">
+          <h2>Beyond the chat.</h2>
+          <p>Try these examples locally. Nothing is sent to Discord.</p>
+          <details open>
+            <summary>Book of Answers <code>/oracle</code></summary>
+            <form id="oracle-form" autocomplete="off">
+              <label for="question"
+                >Ask a yes-or-no question. Draw a different answer each
+                time.</label
+              >
+              <input
+                id="question"
+                maxlength="250"
+                required
+                value="Should we play one more round?"
+              />
+              <button type="submit">Open the book</button>
+              <output
+                aria-live="polite"
+                aria-atomic="true"
+                id="answer"
+                for="question"
+              ></output>
+            </form>
+          </details>
+          <details>
+            <summary>Today's luck <code>/luck</code></summary>
+            <p>
+              Draw a score from 0 to 100. You might discover a secret result.
+            </p>
+            <button type="button" id="roll">Try your luck</button>
+            <output aria-live="polite" aria-atomic="true" id="score"></output>
+          </details>
+          <details>
+            <summary>
+              Activity chart (Beta) <code>/chart activity_chart</code>
+            </summary>
+            <p>
+              Who wrote the last 100 messages? Here’s an example from # general.
+            </p>
+            <div class="graph">
+              <label>@Pater <progress value="48" max="100"></progress>48</label>
+              <label
+                >@WhiteCow <progress value="32" max="100"></progress>32</label
+              >
+              <label
+                >@Miracle <progress value="20" max="100"></progress>20</label
+              >
+            </div>
+          </details>
+        </section>
+      </div>
+      <article id="privacy" lang="en">
+        <h1>Aero Privacy Policy</h1>
+        <small>Last updated: November 23, 2026 (UTC+8)</small>
+        <h2>Information Aero handles</h2>
+        <ul>
+          <li>
+            <b>Discord account and server data.</b> Aero receives information
+            through Discord, including user, server, channel, role, and message
+            IDs, as well as names, profile information, memberships, and
+            permissions where relevant to a feature. Aero uses this data to run
+            commands, show server and role information, and enforce access and
+            rate limits.
+          </li>
+          <li>
+            <b>Commands and message content.</b> Aero processes command inputs
+            and may read messages it can access to handle tags, translations,
+            summaries, and conversational replies. A summary or reply can
+            include recent messages or a referenced message written by another
+            server member. Responses posted in Discord are visible according to
+            the channel and interaction's permissions.
+          </li>
+          <li>
+            <b>Settings and diagnostics.</b> Aero stores server settings,
+            message-tag references, feature entitlements, access lists,
+            aggregate command counts and last-use timestamps, and diagnostic
+            records. Error records can contain error messages and stack traces
+            and may include information associated with the failed command.
+          </li>
+        </ul>
+        <h2>Sharing and service providers</h2>
+        <p>
+          Aero sends inputs to Google Gemini to provide AI features. Depending
+          on the feature, a request can include prompt text, relevant message
+          content, and user or channel details. Google's handling of requests
+          depends on the Gemini service configuration and applicable terms. See
+          the
+          <a href="https://ai.google.dev/gemini-api/terms"
+            >Gemini API Additional Terms of Service</a
+          >.
+        </p>
+        <p>
+          Aero limits disclosures to third parties to what is necessary to
+          deliver its features or comply with legal requirements. Aero does not
+          sell user data or share it for advertising.
+        </p>
+        <h2>Storage and retention</h2>
+        <p>
+          Aero never retains complete records of users' messages for more than
+          three days. When a feature needs the original message content, Aero
+          uses it only to process that feature and keeps it only for as long as
+          necessary to complete the processing, up to three days.
+        </p>
+        <p>
+          If a server removes Aero and the bot remains absent for more than 30
+          consecutive days, Aero deletes that server's records from its
+          database.
+        </p>
+        <p>
+          Aero regularly reviews its server and member records. When it finds
+          records for servers or members that no longer use Aero, it deletes
+          those records to protect user privacy. You can also request deletion
+          using the process below.
+        </p>
+        <h2>Data requests and contact</h2>
+        <p>
+          You can ask Aero to stop collecting your personal data going forward.
+          This opt-out remains in effect unless you ask us to withdraw it.
+          Features that require your data may become unavailable, and in some
+          cases you may be unable to use any Aero services.
+        </p>
+        <p>
+          To request access to, correction of, or deletion of your data held by
+          Aero, contact the Aero team through the
+          <a href="https://discord.gg/2N3ekujERN"
+            >Aero Discord support server</a
+          >
+          and ask for a private way to submit your request. We may ask for
+          information needed to verify your identity or authority and locate the
+          relevant records. Avoid posting sensitive information in public
+          channels. Discord account data and original messages held by Discord
+          can be managed through Discord.
+        </p>
+        <h2>Changes</h2>
+        <p>
+          We will post updates to this policy here and revise the date above.
+        </p>
+      </article>
+      <article id="terms" lang="en">
+        <h1>Aero Terms of Service</h1>
+        <small>Last updated: November 23, 2026 (UTC+8)</small>
+        <h2>Using Aero</h2>
+        <p>
+          Aero is an independently operated Discord bot that provides server
+          management, message tools, and AI-assisted features. By inviting or
+          using Aero, you agree to these Terms. You must meet Discord's age and
+          account requirements and follow its
+          <a href="https://discord.com/terms">Terms of Service</a> and
+          <a href="https://discord.com/guidelines">Community Guidelines</a>.
+        </p>
+        <p>
+          Invite Aero only to servers you are authorized to manage, and
+          configure it only on those servers. Server administrators are
+          responsible for the permissions they grant Aero and for informing
+          members about features that use channel messages or publish results in
+          a channel.
+        </p>
+        <h2>Acceptable use</h2>
+        <p>
+          Use Aero only for lawful purposes and respect other people's rights
+          and privacy. Do not use Aero to spam, harass, impersonate others,
+          disclose private information without permission, bypass access
+          restrictions or rate limits, or interfere with the bot or Discord.
+          Submit only content you are authorized to share. Keep credentials and
+          sensitive personal information out of bot commands and AI prompts.
+        </p>
+        <h2>AI features</h2>
+        <p>
+          AI features are intended for users aged 18 or older where the features
+          are available. Questions, translations, summaries, and replies may
+          send prompts and relevant Discord message context to Google Gemini.
+          Outputs may be inaccurate or incomplete. Check them before relying on
+          or sharing them. See the <a href="#privacy">Privacy Policy</a> for
+          details.
+        </p>
+        <h2>Availability and liability</h2>
+        <p>
+          We may change or discontinue features, or restrict access to address
+          abuse, security issues, or violations of these Terms. You may stop
+          using Aero at any time. Authorized administrators can remove it from
+          their servers.
+        </p>
+        <p>
+          To the extent permitted by applicable law, Aero is provided as
+          available and without warranties of uninterrupted service or accuracy.
+          To the extent permitted by applicable law, Aero's operator is not
+          liable for indirect or consequential losses arising from use of the
+          bot. These Terms preserve rights and remedies that applicable law
+          makes mandatory.
+        </p>
+        <h2>Changes and contact</h2>
+        <p>
+          We will post updates to these Terms here and revise the date above.
+          For questions about Aero or these Terms, contact the Aero team through
+          the
+          <a href="https://discord.gg/2N3ekujERN">Aero Discord support server</a
+          >.
+        </p>
+      </article>
+    </main>
+    <footer>
+      <span class="studio">© 2026 Spark Studio</span>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms of Service</a>
+      <a href="https://discord.gg/2N3ekujERN">Support</a>
+    </footer>
+  </body>
+</html>
