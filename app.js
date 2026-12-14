@@ -51,7 +51,6 @@
 
   const question = byId('question');
   const answer = byId('answer');
-  const submit = question.form.querySelector('button');
   const answers = [
     '一定不行',
     '不',
@@ -223,21 +222,15 @@
     );
   }
 
-  question.form.addEventListener('submit', async (event) => {
+  question.form.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (submit.disabled) return;
+
     if (!question.value.trim()) {
       answer.textContent = 'Ask a yes-or-no question first.';
       return;
     }
 
-    submit.disabled = true;
-    answer.textContent = 'Opening the book…';
-
-    await new Promise((resolve) => setTimeout(resolve, 800));
-
     answer.textContent = drawAnswer(answers);
-    submit.disabled = false;
   });
 
   byId('roll').addEventListener('click', () => {
