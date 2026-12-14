@@ -233,7 +233,11 @@
 
     submit.disabled = true;
     answer.textContent = 'Opening the book…';
+
+    await new Promise((resolve) => setTimeout(resolve, 800));
+
     answer.textContent = drawAnswer(answers);
+    submit.disabled = false;
   });
 
   byId('roll').addEventListener('click', () => {
