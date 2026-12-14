@@ -223,14 +223,6 @@
     );
   }
 
-  async function readAnswers() {
-    if (location.protocol === 'file:') return offlineAnswers;
-
-    const response = await fetch('./answers.json', { cache: 'no-store' });
-    if (!response.ok) throw new Error('Unable to read answers.json');
-    return getAnswers(await response.json());
-  }
-
   question.form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (submit.disabled) return;
